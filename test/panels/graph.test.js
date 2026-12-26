@@ -190,3 +190,13 @@ test('graph should expand multiple levels of references in the same target', () 
         'sumSeries(offset(scale(requests, 2), 3), scale(requests, 2), requests)'
     );
 });
+
+test('graph should keep dollar signs of referenced targets as is', () => {
+    const graph = new Graph({
+        targets: ["aliasSub(servers.$host.cpu, '-prod$', '')", 'scale(#A, 2)'],
+    });
+
+    expect(graph.generate().targets[1].targetFull).toBe(
+        "scale(aliasSub(servers.$host.cpu, '-prod$', ''), 2)"
+    );
+});
