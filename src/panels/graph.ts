@@ -171,7 +171,10 @@ function handleRefTargets(
         return {
             targetFull: refs.reduce(
                 (res, ref) =>
-                    res.replace(`#${ref}`, findTargetByRefId(targets, ref)),
+                    // a replacer function, as a string would expand `$` patterns
+                    res.replace(`#${ref}`, () =>
+                        findTargetByRefId(targets, ref)
+                    ),
                 target
             ),
         };
